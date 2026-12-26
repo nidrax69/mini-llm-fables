@@ -40,7 +40,7 @@ def lot(source, taille_contexte, taille_lot=32):
 
 
 # ---------------------------------------------------------------------------
-# Épisode 3 : le modèle le plus bête du monde (on compte)
+# Épisode 2 : le modèle le plus bête du monde (on compte)
 # ---------------------------------------------------------------------------
 def etape3():
     comptes = torch.zeros(V, V)
@@ -55,10 +55,10 @@ def etape3():
 
 
 # ---------------------------------------------------------------------------
-# Épisodes 4 à 8 : des modèles qui apprennent
+# Épisodes 3 à 7 : des modèles qui apprennent
 # ---------------------------------------------------------------------------
 class Bigramme(nn.Module):
-    """Épisode 4 : le même tableau, mais appris au lieu d'être compté."""
+    """Épisode 3 : le même tableau, mais appris au lieu d'être compté."""
     contexte = 1
 
     def __init__(self):
@@ -70,7 +70,7 @@ class Bigramme(nn.Module):
 
 
 class AvecEmbeddings(nn.Module):
-    """Épisode 5 : chaque lettre devient une liste de 16 nombres."""
+    """Épisode 4 : chaque lettre devient une liste de 16 nombres."""
     contexte = 1
 
     def __init__(self, d=16):
@@ -83,7 +83,7 @@ class AvecEmbeddings(nn.Module):
 
 
 class AvecMemoire(nn.Module):
-    """Épisode 6 : on regarde les 8 lettres précédentes, collées bout à bout."""
+    """Épisode 5 : on regarde les 8 lettres précédentes, collées bout à bout."""
     contexte = 8
 
     def __init__(self, d=16, cache=256):
@@ -101,7 +101,7 @@ class AvecMemoire(nn.Module):
 
 
 class TeteAttention(nn.Module):
-    """Épisode 7 : chaque lettre choisit quelles lettres passées regarder."""
+    """Épisode 6 : chaque lettre choisit quelles lettres passées regarder."""
 
     def __init__(self, d, taille_tete):
         super().__init__()
@@ -119,7 +119,7 @@ class TeteAttention(nn.Module):
 
 
 class Bloc(nn.Module):
-    """Épisode 8 : plusieurs têtes d'attention, puis un petit réseau."""
+    """Épisode 7 : plusieurs têtes d'attention, puis un petit réseau."""
 
     def __init__(self, d, n_tetes):
         super().__init__()
@@ -135,7 +135,7 @@ class Bloc(nn.Module):
 
 
 class MiniGPT(nn.Module):
-    """Épisode 7 avec 1 bloc et 1 tête, épisode 8 avec 4 blocs et 4 têtes."""
+    """Épisode 6 avec 1 bloc et 1 tête, épisode 7 avec 4 blocs et 4 têtes."""
 
     def __init__(self, contexte=64, d=64, n_blocs=1, n_tetes=1):
         super().__init__()
